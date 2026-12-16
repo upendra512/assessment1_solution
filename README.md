@@ -39,7 +39,7 @@ The API follows a standardized Web3 request cycle:
 ### 1. Clone the repository
 ```bash
 git clone https://github.com/upendra512/assessment1_solution.git
-cd assessment1
+cd assessment1_solution
 ```
 
 ### 2. Install dependencies
@@ -56,8 +56,7 @@ RPC_URL=https://mainnet.infura.io/v3/your-infura-key
 
 ### 4. Run the application
 ```bash
-cd src
-node index.js
+node src/index.js
 ```
 The server will start on `http://localhost:3001`
 

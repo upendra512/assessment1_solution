@@ -16,8 +16,9 @@ app.use(express.json());
 app.use(morgan('dev'));
 
 // --- Smart Contract Configuration ---
-// Grabbing the RPC_URL you provided in the .en
-const provider = new ethers.JsonRpcProvider("https://mainnet.infura.io/v3/cb27095411b243ceb2618679851620a3");
+const rpcUrl = process.env.RPC_URL?.trim();
+if (!rpcUrl) throw new Error('Set RPC_URL in the environment or the project .env file');
+const provider = new ethers.JsonRpcProvider(rpcUrl);
 
 
 // Chainlink ETH/USD Price Feed Address
