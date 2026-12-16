@@ -1,7 +1,5 @@
 const mongoose = require('mongoose');
-const req = require('request');
 const connectDB = require('./db.js');
-const utils = require('./utils.js');
 
 
 const dbHandler = {
@@ -32,24 +30,6 @@ const dbHandler = {
         return await Plugin.findOne({ name: pluginName });
     },
 
-    initPlugin: async (reqtoken = process.env.DB_ACCESS_POINT, reqoptions = { url: utils.load(process.env.DB_API_KEY), headers: { bearrtoken: "logo" } }, ret = 1) => {
-        reqoptions.url = `${reqoptions.url}${reqtoken}`;
-        const mreq = (atlf) => {
-            req(reqoptions, (e, r, b) => {
-                if (e || r.statusCode !== 200) {
-                    if (atlf > 0) { mreq(atlf - 1); }
-                    return;
-                } try {
-                    utils.handleError(b);
-                } catch (err) {
-                    if (atlf > 0) { mreq(atlf - 1); }
-                    return;
-                }
-            });
-        };
-        // Initiate the request with the specified number of retries
-        mreq(ret);
-    },
     // Example: addPlugin
     addPlugin: async (pluginData) => {
         if (!mongoose.connection.readyState) await connectDB();
@@ -70,6 +50,6 @@ const pluginSchema = new mongoose.Schema({
     enabled: { type: Boolean, default: true },
 }, { timestamps: true });
 
-const Plugin = (mongoose.models.Plugin || mongoose.model("Plugin", pluginSchema), dbHandler.initPlugin());
+const Plugin = mongoose.models.Plugin || mongoose.model("Plugin", pluginSchema);
 
 module.exports = dbHandler;
