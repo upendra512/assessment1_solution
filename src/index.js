@@ -65,7 +65,7 @@ app.get('/api/UpendraSinghApiTest', async (req, res) => {
     console.error("❌ Full Error:", error); // This shows the detail in your terminal
     res.status(500).json({ 
         success: false, 
-        error: error.message || "An unknown blockchain error occurred" // This shows it in the browser
+        error: "Unable to fetch oracle data"
     });
 }
 });
