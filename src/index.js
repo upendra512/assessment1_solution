@@ -65,7 +65,11 @@ app.get('/api/UpendraSinghApiTest', async (req, res) => {
 }
 });
 
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-    console.log(`Run your test at: http://localhost:${PORT}/api/UpendraSinghApiTest`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+        console.log(`Run your test at: http://localhost:${PORT}/api/UpendraSinghApiTest`);
+    });
+}
+
+module.exports = app;
