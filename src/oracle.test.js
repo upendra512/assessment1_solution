@@ -1,4 +1,4 @@
-const { priceFromAnswer } = require('./oracle');
+const { priceFromAnswer, validateRpcUrl } = require('./oracle');
 
 test('uses the feed-provided decimal precision', () => {
     expect(priceFromAnswer(123456789n, 8)).toBeCloseTo(1.23456789);
@@ -7,4 +7,11 @@ test('uses the feed-provided decimal precision', () => {
 
 test.each([0n, -1n])('rejects a non-positive oracle answer (%s)', (answer) => {
     expect(() => priceFromAnswer(answer, 8)).toThrow('invalid price');
+});
+
+test('accepts only valid HTTP RPC endpoints', () => {
+    expect(validateRpcUrl(' https://rpc.example/v1 ')).toBe('https://rpc.example/v1');
+    for (const value of ['', 'not a url', 'file:///tmp/socket']) {
+        expect(() => validateRpcUrl(value)).toThrow(/RPC_URL/);
+    }
 });

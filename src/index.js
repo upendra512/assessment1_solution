@@ -4,7 +4,7 @@ const express = require('express');
 const morgan = require('morgan');
 const cors = require('cors');
 const { ethers } = require('ethers');
-const { priceFromAnswer } = require('./oracle');
+const { priceFromAnswer, validateRpcUrl } = require('./oracle');
 
 
 const app = express();
@@ -17,8 +17,7 @@ app.use(express.json());
 app.use(morgan('dev'));
 
 // --- Smart Contract Configuration ---
-const rpcUrl = process.env.RPC_URL?.trim();
-if (!rpcUrl) throw new Error('Set RPC_URL in the environment or the project .env file');
+const rpcUrl = validateRpcUrl(process.env.RPC_URL);
 const provider = new ethers.JsonRpcProvider(rpcUrl);
 
 

@@ -8,4 +8,20 @@ function priceFromAnswer(answer, decimals) {
     return price;
 }
 
-module.exports = { priceFromAnswer };
+function validateRpcUrl(value) {
+    if (typeof value !== 'string' || !value.trim()) {
+        throw new Error('Set RPC_URL in the environment or the project .env file');
+    }
+    let parsed;
+    try {
+        parsed = new URL(value.trim());
+    } catch {
+        throw new Error('RPC_URL must be a valid HTTP or HTTPS URL');
+    }
+    if (!['http:', 'https:'].includes(parsed.protocol)) {
+        throw new Error('RPC_URL must use HTTP or HTTPS');
+    }
+    return parsed.toString();
+}
+
+module.exports = { priceFromAnswer, validateRpcUrl };
