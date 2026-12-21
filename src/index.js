@@ -35,6 +35,7 @@ const abi = [
  * @author   Upendra Singh
  */
 app.get('/api/UpendraSinghApiTest', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
     try {
         const contract = new ethers.Contract(contractAddress, abi, provider);
         const [data, decimals] = await Promise.all([

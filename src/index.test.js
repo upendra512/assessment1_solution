@@ -28,6 +28,7 @@ describe('application module', () => {
         const response = await request(app).get('/api/UpendraSinghApiTest');
 
         expect(response.status).toBe(500);
+        expect(response.headers['cache-control']).toBe('no-store');
         expect(response.body).toEqual({
             success: false,
             error: 'Unable to fetch oracle data',
