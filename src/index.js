@@ -5,11 +5,12 @@ const morgan = require('morgan');
 const cors = require('cors');
 const { ethers } = require('ethers');
 const { priceFromAnswer, validateRpcUrl } = require('./oracle');
+const { parsePort } = require('./runtime');
 
 
 const app = express();
 // Use PORT from .env or default to 3001
-const PORT = process.env.PORT || 3001;
+const PORT = parsePort(process.env.PORT);
 
 // --- Middleware ---
 app.use(cors());
