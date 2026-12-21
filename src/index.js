@@ -4,7 +4,7 @@ const express = require('express');
 const morgan = require('morgan');
 const cors = require('cors');
 const { ethers } = require('ethers');
-const { priceFromAnswer, validateRpcUrl } = require('./oracle');
+const { priceFromAnswer, validateRpcUrl, validateRound } = require('./oracle');
 const { parsePort } = require('./runtime');
 
 
@@ -25,7 +25,7 @@ const provider = new ethers.JsonRpcProvider(rpcUrl);
 // Chainlink ETH/USD Price Feed Address
 const contractAddress = "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419";
 const abi = [
-    "function latestRoundData() view returns (uint80, int256 answer, uint256, uint256 updatedAt, uint80)",
+    "function latestRoundData() view returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound)",
     "function decimals() view returns (uint8)"
 ];
 
@@ -42,6 +42,7 @@ app.get('/api/UpendraSinghApiTest', async (req, res) => {
             contract.decimals(),
         ]);
         
+        validateRound(data);
         const ethPrice = priceFromAnswer(data.answer, decimals);
         const lastUpdated = new Date(Number(data.updatedAt) * 1000).toLocaleString();
 

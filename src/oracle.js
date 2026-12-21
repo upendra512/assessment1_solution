@@ -24,4 +24,14 @@ function validateRpcUrl(value) {
     return parsed.toString();
 }
 
-module.exports = { priceFromAnswer, validateRpcUrl };
+function validateRound(round) {
+    const roundId = BigInt(round.roundId);
+    const answeredInRound = BigInt(round.answeredInRound);
+    const updatedAt = BigInt(round.updatedAt);
+    if (roundId <= 0n || answeredInRound < roundId || updatedAt <= 0n) {
+        throw new Error('Oracle returned an incomplete round');
+    }
+    return round;
+}
+
+module.exports = { priceFromAnswer, validateRpcUrl, validateRound };
