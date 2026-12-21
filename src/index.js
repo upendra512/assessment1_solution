@@ -4,7 +4,7 @@ const express = require('express');
 const morgan = require('morgan');
 const cors = require('cors');
 const { ethers } = require('ethers');
-const { priceFromAnswer, validateRpcUrl, validateRound } = require('./oracle');
+const { priceFromAnswer, timestampFromSeconds, validateRpcUrl, validateRound } = require('./oracle');
 const { parsePort } = require('./runtime');
 
 
@@ -44,7 +44,7 @@ app.get('/api/UpendraSinghApiTest', async (req, res) => {
         
         validateRound(data);
         const ethPrice = priceFromAnswer(data.answer, decimals);
-        const lastUpdated = new Date(Number(data.updatedAt) * 1000).toLocaleString();
+        const lastUpdated = timestampFromSeconds(data.updatedAt);
 
         // TASK REQUIREMENT: Print to console
         console.log("\n--- Assessment Output ---");

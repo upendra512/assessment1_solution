@@ -1,4 +1,4 @@
-const { priceFromAnswer, validateRpcUrl, validateRound } = require('./oracle');
+const { priceFromAnswer, timestampFromSeconds, validateRpcUrl, validateRound } = require('./oracle');
 
 test('uses the feed-provided decimal precision', () => {
     expect(priceFromAnswer(123456789n, 8)).toBeCloseTo(1.23456789);
@@ -25,4 +25,10 @@ test('rejects incomplete or superseded oracle rounds', () => {
     ]) {
         expect(() => validateRound(round)).toThrow('incomplete round');
     }
+});
+
+test('formats oracle timestamps as stable UTC values', () => {
+    expect(timestampFromSeconds(1_700_000_000n)).toBe('2023-11-14T22:13:20.000Z');
+    expect(() => timestampFromSeconds(0n)).toThrow('invalid timestamp');
+    expect(() => timestampFromSeconds(8_640_000_000_001n)).toThrow('invalid timestamp');
 });

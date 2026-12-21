@@ -34,4 +34,12 @@ function validateRound(round) {
     return round;
 }
 
-module.exports = { priceFromAnswer, validateRpcUrl, validateRound };
+function timestampFromSeconds(value) {
+    const seconds = BigInt(value);
+    if (seconds <= 0n || seconds > 8_640_000_000_000n) {
+        throw new Error('Oracle returned an invalid timestamp');
+    }
+    return new Date(Number(seconds) * 1000).toISOString();
+}
+
+module.exports = { priceFromAnswer, timestampFromSeconds, validateRpcUrl, validateRound };
