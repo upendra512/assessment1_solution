@@ -15,7 +15,7 @@ test.each([-1, 256, 1.5, 'eight'])('rejects invalid oracle decimals (%s)', (deci
 
 test('accepts only valid HTTP RPC endpoints', () => {
     expect(validateRpcUrl(' https://rpc.example/v1 ')).toBe('https://rpc.example/v1');
-    for (const value of ['', 'not a url', 'file:///tmp/socket']) {
+    for (const value of ['', 'not a url', 'file:///tmp/socket', 'https://user:secret@rpc.example']) {
         expect(() => validateRpcUrl(value)).toThrow(/RPC_URL/);
     }
 });

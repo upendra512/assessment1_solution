@@ -25,6 +25,9 @@ function validateRpcUrl(value) {
     if (!['http:', 'https:'].includes(parsed.protocol)) {
         throw new Error('RPC_URL must use HTTP or HTTPS');
     }
+    if (parsed.username || parsed.password) {
+        throw new Error('RPC_URL must not contain embedded credentials');
+    }
     return parsed.toString();
 }
 
