@@ -4,7 +4,13 @@ const express = require('express');
 const morgan = require('morgan');
 const cors = require('cors');
 const { ethers } = require('ethers');
-const { priceFromAnswer, timestampFromSeconds, validateRpcUrl, validateRound } = require('./oracle');
+const {
+    priceFromAnswer,
+    timestampFromSeconds,
+    validateFreshness,
+    validateRpcUrl,
+    validateRound,
+} = require('./oracle');
 const { parsePort } = require('./runtime');
 
 
@@ -44,6 +50,7 @@ app.get('/api/UpendraSinghApiTest', async (req, res) => {
         ]);
         
         validateRound(data);
+        validateFreshness(data.updatedAt);
         const ethPrice = priceFromAnswer(data.answer, decimals);
         const lastUpdated = timestampFromSeconds(data.updatedAt);
 

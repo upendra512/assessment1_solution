@@ -55,4 +55,17 @@ function timestampFromSeconds(value) {
     return new Date(Number(seconds) * 1000).toISOString();
 }
 
-module.exports = { priceFromAnswer, timestampFromSeconds, validateRpcUrl, validateRound };
+function validateFreshness(updatedAt, nowSeconds = Math.floor(Date.now() / 1000), maxAgeSeconds = 3600) {
+    const updated = Number(updatedAt);
+    if (!Number.isSafeInteger(updated) || updated > nowSeconds || nowSeconds - updated > maxAgeSeconds) {
+        throw new Error('Oracle returned a stale timestamp');
+    }
+}
+
+module.exports = {
+    priceFromAnswer,
+    timestampFromSeconds,
+    validateFreshness,
+    validateRpcUrl,
+    validateRound,
+};
