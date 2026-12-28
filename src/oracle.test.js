@@ -9,6 +9,10 @@ test.each([0n, -1n])('rejects a non-positive oracle answer (%s)', (answer) => {
     expect(() => priceFromAnswer(answer, 8)).toThrow('invalid price');
 });
 
+test.each([-1, 256, 1.5, 'eight'])('rejects invalid oracle decimals (%s)', (decimals) => {
+    expect(() => priceFromAnswer(123n, decimals)).toThrow('invalid decimals');
+});
+
 test('accepts only valid HTTP RPC endpoints', () => {
     expect(validateRpcUrl(' https://rpc.example/v1 ')).toBe('https://rpc.example/v1');
     for (const value of ['', 'not a url', 'file:///tmp/socket']) {

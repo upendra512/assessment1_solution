@@ -1,7 +1,11 @@
 const { ethers } = require('ethers');
 
 function priceFromAnswer(answer, decimals) {
-    const price = Number(ethers.formatUnits(answer, decimals));
+    const precision = Number(decimals);
+    if (!Number.isInteger(precision) || precision < 0 || precision > 255) {
+        throw new Error('Oracle returned invalid decimals');
+    }
+    const price = Number(ethers.formatUnits(answer, precision));
     if (!Number.isFinite(price) || price <= 0) {
         throw new Error('Oracle returned an invalid price');
     }
