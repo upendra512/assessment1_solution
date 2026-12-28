@@ -31,8 +31,14 @@ function validateRpcUrl(value) {
 function validateRound(round) {
     const roundId = BigInt(round.roundId);
     const answeredInRound = BigInt(round.answeredInRound);
+    const startedAt = BigInt(round.startedAt);
     const updatedAt = BigInt(round.updatedAt);
-    if (roundId <= 0n || answeredInRound < roundId || updatedAt <= 0n) {
+    if (
+        roundId <= 0n ||
+        answeredInRound < roundId ||
+        startedAt <= 0n ||
+        updatedAt < startedAt
+    ) {
         throw new Error('Oracle returned an incomplete round');
     }
     return round;

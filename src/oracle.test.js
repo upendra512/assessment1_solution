@@ -21,11 +21,12 @@ test('accepts only valid HTTP RPC endpoints', () => {
 });
 
 test('rejects incomplete or superseded oracle rounds', () => {
-    expect(validateRound({ roundId: 10n, answeredInRound: 10n, updatedAt: 1n }).roundId).toBe(10n);
+    expect(validateRound({ roundId: 10n, answeredInRound: 10n, startedAt: 1n, updatedAt: 2n }).roundId).toBe(10n);
     for (const round of [
-        { roundId: 0n, answeredInRound: 0n, updatedAt: 1n },
-        { roundId: 10n, answeredInRound: 9n, updatedAt: 1n },
-        { roundId: 10n, answeredInRound: 10n, updatedAt: 0n },
+        { roundId: 0n, answeredInRound: 0n, startedAt: 1n, updatedAt: 1n },
+        { roundId: 10n, answeredInRound: 9n, startedAt: 1n, updatedAt: 1n },
+        { roundId: 10n, answeredInRound: 10n, startedAt: 0n, updatedAt: 1n },
+        { roundId: 10n, answeredInRound: 10n, startedAt: 2n, updatedAt: 1n },
     ]) {
         expect(() => validateRound(round)).toThrow('incomplete round');
     }
