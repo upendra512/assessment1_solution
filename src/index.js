@@ -11,7 +11,7 @@ const {
     validateRpcUrl,
     validateRound,
 } = require('./oracle');
-const { parsePort } = require('./runtime');
+const { parsePort, withTimeout } = require('./runtime');
 
 
 const app = express();
@@ -44,10 +44,10 @@ app.get('/api/UpendraSinghApiTest', async (req, res) => {
     res.set('Cache-Control', 'no-store');
     try {
         const contract = new ethers.Contract(contractAddress, abi, provider);
-        const [data, decimals] = await Promise.all([
+        const [data, decimals] = await withTimeout(Promise.all([
             contract.latestRoundData(),
             contract.decimals(),
-        ]);
+        ]), 10_000);
         
         validateRound(data);
         validateFreshness(data.updatedAt);

@@ -11,4 +11,15 @@ function parsePort(value, fallback = 3001) {
     return port;
 }
 
-module.exports = { parsePort };
+function withTimeout(promise, timeoutMs) {
+    if (!Number.isSafeInteger(timeoutMs) || timeoutMs <= 0) {
+        throw new Error('timeout must be a positive integer');
+    }
+    let timer;
+    const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Oracle request timed out')), timeoutMs);
+    });
+    return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+module.exports = { parsePort, withTimeout };
