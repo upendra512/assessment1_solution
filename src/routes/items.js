@@ -22,8 +22,12 @@ router.get('/', (req, res, next) => {
       results = results.filter(item => item.name.toLowerCase().includes(q.toLowerCase()));
     }
 
-    if (limit) {
-      results = results.slice(0, parseInt(limit));
+    if (limit !== undefined) {
+      const parsedLimit = Number(limit);
+      if (!Number.isInteger(parsedLimit) || parsedLimit < 0) {
+        return res.status(400).json({ error: 'limit must be a non-negative integer' });
+      }
+      results = results.slice(0, parsedLimit);
     }
 
     res.json(results);

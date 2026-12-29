@@ -45,4 +45,10 @@ describe('application module', () => {
         expect(stats.status).toBe(200);
         expect(stats.body).toEqual({ total: 5, averagePrice: 1179 });
     });
+
+    test('rejects malformed catalog limits', async () => {
+        const response = await request(app).get('/api/items?limit=2.5');
+        expect(response.status).toBe(400);
+        expect(response.body).toEqual({ error: 'limit must be a non-negative integer' });
+    });
 });
