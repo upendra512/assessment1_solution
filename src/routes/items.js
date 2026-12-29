@@ -10,6 +10,10 @@ function readData() {
   return JSON.parse(raw);
 }
 
+function nextItemId(data) {
+  return data.reduce((highest, item) => Math.max(highest, Number(item.id) || 0), 0) + 1;
+}
+
 // GET /api/items
 router.get('/', (req, res, next) => {
   try {
@@ -64,7 +68,7 @@ router.post('/', (req, res, next) => {
       });
     }
     const data = readData();
-    item.id = Date.now();
+    item.id = nextItemId(data);
     data.push(item);
     fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2));
     res.status(201).json(item);
@@ -74,3 +78,4 @@ router.post('/', (req, res, next) => {
 });
 
 module.exports = router;
+module.exports.nextItemId = nextItemId;

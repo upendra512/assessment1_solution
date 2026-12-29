@@ -11,6 +11,7 @@ jest.mock('ethers', () => ({
 const request = require('supertest');
 const { ethers } = require('ethers');
 const app = require('./index');
+const itemsRouter = require('./routes/items');
 
 describe('application module', () => {
     test('can be imported without opening a listening socket', () => {
@@ -60,5 +61,9 @@ describe('application module', () => {
         expect(response.body).toEqual({
             error: 'name, category, and a non-negative numeric price are required',
         });
+    });
+
+    test('allocates the next stable catalog identifier', () => {
+        expect(itemsRouter.nextItemId([{ id: 4 }, { id: 9 }, { id: 'bad' }])).toBe(10);
     });
 });
