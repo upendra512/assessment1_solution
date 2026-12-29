@@ -12,6 +12,8 @@ const {
     validateRound,
 } = require('./oracle');
 const { parsePort, withTimeout } = require('./runtime');
+const itemsRouter = require('./routes/items');
+const statsRouter = require('./routes/stats');
 
 
 const app = express();
@@ -22,6 +24,8 @@ const PORT = parsePort(process.env.PORT);
 app.use(cors());
 app.use(express.json());
 app.use(morgan('dev'));
+app.use('/api/items', itemsRouter);
+app.use('/api/stats', statsRouter);
 
 // --- Smart Contract Configuration ---
 const rpcUrl = validateRpcUrl(process.env.RPC_URL);

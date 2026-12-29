@@ -36,4 +36,13 @@ describe('application module', () => {
         expect(JSON.stringify(response.body)).not.toContain('secret RPC details');
         logged.mockRestore();
     });
+
+    test('serves the item catalog and aggregate stats', async () => {
+        const items = await request(app).get('/api/items');
+        expect(items.status).toBe(200);
+        expect(items.body).toHaveLength(5);
+        const stats = await request(app).get('/api/stats');
+        expect(stats.status).toBe(200);
+        expect(stats.body).toEqual({ total: 5, averagePrice: 1179 });
+    });
 });
