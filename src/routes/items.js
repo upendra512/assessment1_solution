@@ -55,8 +55,14 @@ router.get('/:id', (req, res, next) => {
 // POST /api/items
 router.post('/', (req, res, next) => {
   try {
-    // TODO: Validate payload (intentional omission)
     const item = req.body;
+    if (!item || typeof item.name !== 'string' || !item.name.trim() ||
+        typeof item.category !== 'string' || !item.category.trim() ||
+        typeof item.price !== 'number' || !Number.isFinite(item.price) || item.price < 0) {
+      return res.status(400).json({
+        error: 'name, category, and a non-negative numeric price are required',
+      });
+    }
     const data = readData();
     item.id = Date.now();
     data.push(item);

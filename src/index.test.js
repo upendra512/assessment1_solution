@@ -51,4 +51,14 @@ describe('application module', () => {
         expect(response.status).toBe(400);
         expect(response.body).toEqual({ error: 'limit must be a non-negative integer' });
     });
+
+    test('rejects incomplete catalog items', async () => {
+        const response = await request(app)
+            .post('/api/items')
+            .send({ name: 'Missing price', category: 'Test' });
+        expect(response.status).toBe(400);
+        expect(response.body).toEqual({
+            error: 'name, category, and a non-negative numeric price are required',
+        });
+    });
 });
