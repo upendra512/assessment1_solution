@@ -12,6 +12,7 @@ const request = require('supertest');
 const { ethers } = require('ethers');
 const app = require('./index');
 const itemsRouter = require('./routes/items');
+const statsRouter = require('./routes/stats');
 
 describe('application module', () => {
     test('can be imported without opening a listening socket', () => {
@@ -65,5 +66,11 @@ describe('application module', () => {
 
     test('allocates the next stable catalog identifier', () => {
         expect(itemsRouter.nextItemId([{ id: 4 }, { id: 9 }, { id: 'bad' }])).toBe(10);
+    });
+
+    test('calculates finite stats for empty and numeric catalogs', () => {
+        expect(statsRouter.calculateStats([])).toEqual({ total: 0, averagePrice: 0 });
+        expect(statsRouter.calculateStats([{ price: 10 }, { price: '20' }]))
+            .toEqual({ total: 2, averagePrice: 15 });
     });
 });

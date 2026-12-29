@@ -4,20 +4,23 @@ const path = require('path');
 const router = express.Router();
 const DATA_PATH = path.join(__dirname, '../../data/items.json');
 
+function calculateStats(items) {
+  const prices = items.map((item) => Number(item.price)).filter(Number.isFinite);
+  return {
+    total: items.length,
+    averagePrice: prices.length ? prices.reduce((sum, price) => sum + price, 0) / prices.length : 0,
+  };
+}
+
 // GET /api/stats
 router.get('/', (req, res, next) => {
   fs.readFile(DATA_PATH, (err, raw) => {
     if (err) return next(err);
 
     const items = JSON.parse(raw);
-    // Intentional heavy CPU calculation
-    const stats = {
-      total: items.length,
-      averagePrice: items.reduce((acc, cur) => acc + cur.price, 0) / items.length
-    };
-
-    res.json(stats);
+    res.json(calculateStats(items));
   });
 });
 
 module.exports = router;
+module.exports.calculateStats = calculateStats;
