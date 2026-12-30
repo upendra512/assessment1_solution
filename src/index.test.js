@@ -90,4 +90,8 @@ describe('application module', () => {
         expect(response.status).toBe(200);
         expect(response.body.map((item) => item.name)).toEqual(['Ergonomic Chair']);
     });
+
+    test('rejects non-array statistics input', () => {
+        expect(() => statsRouter.calculateStats(null)).toThrow('Catalog data must be an array');
+    });
 });

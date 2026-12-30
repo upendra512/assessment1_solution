@@ -5,6 +5,9 @@ const router = express.Router();
 const DATA_PATH = path.join(__dirname, '../../data/items.json');
 
 function calculateStats(items) {
+  if (!Array.isArray(items)) {
+    throw new TypeError('Catalog data must be an array');
+  }
   const prices = items.map((item) => Number(item.price)).filter(Number.isFinite);
   return {
     total: items.length,
