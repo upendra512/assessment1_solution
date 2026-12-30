@@ -84,4 +84,10 @@ describe('application module', () => {
     test('loads the catalog as a validated array', () => {
         expect(Array.isArray(itemsRouter.readData())).toBe(true);
     });
+
+    test('trims catalog search terms', async () => {
+        const response = await request(app).get('/api/items?q=%20chair%20');
+        expect(response.status).toBe(200);
+        expect(response.body.map((item) => item.name)).toEqual(['Ergonomic Chair']);
+    });
 });

@@ -31,9 +31,10 @@ router.get('/', (req, res, next) => {
     const { limit, q } = req.query;
     let results = data;
 
-    if (q) {
+    if (typeof q === 'string' && q.trim()) {
       // Simple substring search (sub‑optimal)
-      results = results.filter(item => item.name.toLowerCase().includes(q.toLowerCase()));
+      const query = q.trim().toLowerCase();
+      results = results.filter(item => item.name.toLowerCase().includes(query));
     }
 
     if (limit !== undefined) {
