@@ -94,3 +94,4 @@ router.post('/', (req, res, next) => {
 module.exports = router;
 module.exports.nextItemId = nextItemId;
 module.exports.parseItemId = parseItemId;
+module.exports.readData = readData;

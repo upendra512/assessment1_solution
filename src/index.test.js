@@ -80,4 +80,8 @@ describe('application module', () => {
         expect(response.body).toEqual({ error: 'id must be a non-negative integer' });
         expect(itemsRouter.parseItemId('007')).toBe(7);
     });
+
+    test('loads the catalog as a validated array', () => {
+        expect(Array.isArray(itemsRouter.readData())).toBe(true);
+    });
 });
