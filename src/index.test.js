@@ -73,4 +73,11 @@ describe('application module', () => {
         expect(statsRouter.calculateStats([{ price: 10 }, { price: '20' }]))
             .toEqual({ total: 2, averagePrice: 15 });
     });
+
+    test('rejects malformed catalog identifiers', async () => {
+        const response = await request(app).get('/api/items/2abc');
+        expect(response.status).toBe(400);
+        expect(response.body).toEqual({ error: 'id must be a non-negative integer' });
+        expect(itemsRouter.parseItemId('007')).toBe(7);
+    });
 });

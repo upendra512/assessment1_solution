@@ -7,7 +7,17 @@ const DATA_PATH = path.join(__dirname, '../../data/items.json');
 // Utility to read data (intentionally sync to highlight blocking issue)
 function readData() {
   const raw = fs.readFileSync(DATA_PATH);
-  return JSON.parse(raw);
+  const data = JSON.parse(raw);
+  if (!Array.isArray(data)) {
+    throw new Error('Catalog data must be an array');
+  }
+  return data;
+}
+
+function parseItemId(value) {
+  if (!/^\d+$/.test(String(value))) return null;
+  const id = Number(value);
+  return Number.isSafeInteger(id) ? id : null;
 }
 
 function nextItemId(data) {
@@ -43,8 +53,12 @@ router.get('/', (req, res, next) => {
 // GET /api/items/:id
 router.get('/:id', (req, res, next) => {
   try {
+    const id = parseItemId(req.params.id);
+    if (id === null) {
+      return res.status(400).json({ error: 'id must be a non-negative integer' });
+    }
     const data = readData();
-    const item = data.find(i => i.id === parseInt(req.params.id));
+    const item = data.find(i => i.id === id);
     if (!item) {
       const err = new Error('Item not found');
       err.status = 404;
@@ -79,3 +93,4 @@ router.post('/', (req, res, next) => {
 
 module.exports = router;
 module.exports.nextItemId = nextItemId;
+module.exports.parseItemId = parseItemId;
