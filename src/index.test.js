@@ -63,6 +63,15 @@ describe('application module', () => {
         expect(invalid.body).toEqual({ error: 'offset must be a non-negative integer' });
     });
 
+    test('filters catalog items by normalized category', async () => {
+        const response = await request(app).get('/api/items?category=%20furniture%20');
+        expect(response.status).toBe(200);
+        expect(response.body.map((item) => item.name)).toEqual([
+            'Ergonomic Chair',
+            'Standing Desk',
+        ]);
+    });
+
     test('rejects incomplete catalog items', async () => {
         const response = await request(app)
             .post('/api/items')
