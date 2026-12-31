@@ -28,7 +28,7 @@ function nextItemId(data) {
 router.get('/', (req, res, next) => {
   try {
     const data = readData();
-    const { limit, offset, q, category } = req.query;
+    const { limit, offset, q, category, sort } = req.query;
     let results = data;
 
     if (typeof q === 'string' && q.trim()) {
@@ -40,6 +40,14 @@ router.get('/', (req, res, next) => {
       const requestedCategory = category.trim().toLowerCase();
       results = results.filter(
         (item) => item.category.toLowerCase() === requestedCategory
+      );
+    }
+    if (sort !== undefined) {
+      if (!['price_asc', 'price_desc'].includes(sort)) {
+        return res.status(400).json({ error: 'sort must be price_asc or price_desc' });
+      }
+      results = [...results].sort((a, b) =>
+        sort === 'price_asc' ? a.price - b.price : b.price - a.price
       );
     }
 

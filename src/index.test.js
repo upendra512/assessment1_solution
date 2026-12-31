@@ -77,6 +77,15 @@ describe('application module', () => {
         ]);
     });
 
+    test('supports explicit catalog price ordering', async () => {
+        const response = await request(app).get('/api/items?sort=price_asc');
+        expect(response.status).toBe(200);
+        expect(response.body.map((item) => item.price)).toEqual([399, 799, 999, 1199, 2499]);
+        const invalid = await request(app).get('/api/items?sort=popular');
+        expect(invalid.status).toBe(400);
+        expect(invalid.body).toEqual({ error: 'sort must be price_asc or price_desc' });
+    });
+
     test('rejects incomplete catalog items', async () => {
         const response = await request(app)
             .post('/api/items')
