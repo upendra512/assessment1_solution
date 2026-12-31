@@ -28,7 +28,7 @@ function nextItemId(data) {
 router.get('/', (req, res, next) => {
   try {
     const data = readData();
-    const { limit, q } = req.query;
+    const { limit, offset, q } = req.query;
     let results = data;
 
     if (typeof q === 'string' && q.trim()) {
@@ -37,6 +37,13 @@ router.get('/', (req, res, next) => {
       results = results.filter(item => item.name.toLowerCase().includes(query));
     }
 
+    if (offset !== undefined) {
+      const parsedOffset = Number(offset);
+      if (!Number.isInteger(parsedOffset) || parsedOffset < 0) {
+        return res.status(400).json({ error: 'offset must be a non-negative integer' });
+      }
+      results = results.slice(parsedOffset);
+    }
     if (limit !== undefined) {
       const parsedLimit = Number(limit);
       if (!Number.isInteger(parsedLimit) || parsedLimit < 0) {

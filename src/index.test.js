@@ -54,6 +54,15 @@ describe('application module', () => {
         expect(response.body).toEqual({ error: 'limit must be a non-negative integer' });
     });
 
+    test('supports validated catalog offsets', async () => {
+        const response = await request(app).get('/api/items?offset=2&limit=2');
+        expect(response.status).toBe(200);
+        expect(response.body.map((item) => item.id)).toEqual([3, 4]);
+        const invalid = await request(app).get('/api/items?offset=-1');
+        expect(invalid.status).toBe(400);
+        expect(invalid.body).toEqual({ error: 'offset must be a non-negative integer' });
+    });
+
     test('rejects incomplete catalog items', async () => {
         const response = await request(app)
             .post('/api/items')
