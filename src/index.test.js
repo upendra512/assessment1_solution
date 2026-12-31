@@ -45,7 +45,12 @@ describe('application module', () => {
         expect(items.body).toHaveLength(5);
         const stats = await request(app).get('/api/stats');
         expect(stats.status).toBe(200);
-        expect(stats.body).toEqual({ total: 5, averagePrice: 1179 });
+        expect(stats.body).toEqual({
+            total: 5,
+            averagePrice: 1179,
+            minPrice: 399,
+            maxPrice: 2499,
+        });
     });
 
     test('rejects malformed catalog limits', async () => {
@@ -87,9 +92,11 @@ describe('application module', () => {
     });
 
     test('calculates finite stats for empty and numeric catalogs', () => {
-        expect(statsRouter.calculateStats([])).toEqual({ total: 0, averagePrice: 0 });
+        expect(statsRouter.calculateStats([])).toEqual({
+            total: 0, averagePrice: 0, minPrice: 0, maxPrice: 0,
+        });
         expect(statsRouter.calculateStats([{ price: 10 }, { price: '20' }]))
-            .toEqual({ total: 2, averagePrice: 15 });
+            .toEqual({ total: 2, averagePrice: 15, minPrice: 10, maxPrice: 20 });
     });
 
     test('rejects malformed catalog identifiers', async () => {

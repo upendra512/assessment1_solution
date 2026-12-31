@@ -12,6 +12,8 @@ function calculateStats(items) {
   return {
     total: items.length,
     averagePrice: prices.length ? prices.reduce((sum, price) => sum + price, 0) / prices.length : 0,
+    minPrice: prices.length ? Math.min(...prices) : 0,
+    maxPrice: prices.length ? Math.max(...prices) : 0,
   };
 }
 
