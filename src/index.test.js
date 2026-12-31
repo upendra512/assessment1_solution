@@ -50,6 +50,7 @@ describe('application module', () => {
             averagePrice: 1179,
             minPrice: 399,
             maxPrice: 2499,
+            categories: { Electronics: 3, Furniture: 2 },
         });
     });
 
@@ -102,10 +103,13 @@ describe('application module', () => {
 
     test('calculates finite stats for empty and numeric catalogs', () => {
         expect(statsRouter.calculateStats([])).toEqual({
-            total: 0, averagePrice: 0, minPrice: 0, maxPrice: 0,
+            total: 0, averagePrice: 0, minPrice: 0, maxPrice: 0, categories: {},
         });
         expect(statsRouter.calculateStats([{ price: 10 }, { price: '20' }]))
-            .toEqual({ total: 2, averagePrice: 15, minPrice: 10, maxPrice: 20 });
+            .toEqual({
+                total: 2, averagePrice: 15, minPrice: 10, maxPrice: 20,
+                categories: {},
+            });
     });
 
     test('rejects malformed catalog identifiers', async () => {

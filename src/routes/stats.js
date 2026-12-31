@@ -9,11 +9,19 @@ function calculateStats(items) {
     throw new TypeError('Catalog data must be an array');
   }
   const prices = items.map((item) => Number(item.price)).filter(Number.isFinite);
+  const categories = items.reduce((counts, item) => {
+    if (typeof item.category === 'string' && item.category.trim()) {
+      const key = item.category.trim();
+      counts[key] = (counts[key] || 0) + 1;
+    }
+    return counts;
+  }, {});
   return {
     total: items.length,
     averagePrice: prices.length ? prices.reduce((sum, price) => sum + price, 0) / prices.length : 0,
     minPrice: prices.length ? Math.min(...prices) : 0,
     maxPrice: prices.length ? Math.max(...prices) : 0,
+    categories,
   };
 }
 
