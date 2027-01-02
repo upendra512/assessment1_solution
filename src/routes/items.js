@@ -11,7 +11,18 @@ function readData() {
   if (!Array.isArray(data)) {
     throw new Error('Catalog data must be an array');
   }
+  data.forEach(validateItem);
   return data;
+}
+
+function validateItem(item) {
+  if (!item || !Number.isSafeInteger(Number(item.id)) || Number(item.id) < 0 ||
+      typeof item.name !== 'string' || !item.name.trim() ||
+      typeof item.category !== 'string' || !item.category.trim() ||
+      typeof item.price !== 'number' || !Number.isFinite(item.price) || item.price < 0) {
+    throw new Error('Catalog contains an invalid item');
+  }
+  return item;
 }
 
 function parseItemId(value) {
@@ -117,3 +128,4 @@ module.exports = router;
 module.exports.nextItemId = nextItemId;
 module.exports.parseItemId = parseItemId;
 module.exports.readData = readData;
+module.exports.validateItem = validateItem;

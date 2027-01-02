@@ -121,6 +121,8 @@ describe('application module', () => {
 
     test('loads the catalog as a validated array', () => {
         expect(Array.isArray(itemsRouter.readData())).toBe(true);
+        expect(() => itemsRouter.validateItem({ id: 1, name: '', category: 'Test', price: 1 }))
+            .toThrow('Catalog contains an invalid item');
     });
 
     test('trims catalog search terms', async () => {
