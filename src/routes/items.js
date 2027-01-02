@@ -42,6 +42,19 @@ function sortByPrice(items, direction) {
   );
 }
 
+function normalizeItemInput(item) {
+  if (!item || typeof item.name !== 'string' || !item.name.trim() ||
+      typeof item.category !== 'string' || !item.category.trim() ||
+      typeof item.price !== 'number' || !Number.isFinite(item.price) || item.price < 0) {
+    return null;
+  }
+  return {
+    name: item.name.trim(),
+    category: item.category.trim(),
+    price: item.price,
+  };
+}
+
 // GET /api/items
 router.get('/', (req, res, next) => {
   try {
@@ -113,16 +126,14 @@ router.get('/:id', (req, res, next) => {
 // POST /api/items
 router.post('/', (req, res, next) => {
   try {
-    const item = req.body;
-    if (!item || typeof item.name !== 'string' || !item.name.trim() ||
-        typeof item.category !== 'string' || !item.category.trim() ||
-        typeof item.price !== 'number' || !Number.isFinite(item.price) || item.price < 0) {
+    const normalized = normalizeItemInput(req.body);
+    if (!normalized) {
       return res.status(400).json({
         error: 'name, category, and a non-negative numeric price are required',
       });
     }
     const data = readData();
-    item.id = nextItemId(data);
+    const item = { ...normalized, id: nextItemId(data) };
     data.push(item);
     fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2));
     res.status(201).json(item);
@@ -137,3 +148,4 @@ module.exports.parseItemId = parseItemId;
 module.exports.readData = readData;
 module.exports.validateItem = validateItem;
 module.exports.sortByPrice = sortByPrice;
+module.exports.normalizeItemInput = normalizeItemInput;

@@ -100,6 +100,12 @@ describe('application module', () => {
         });
     });
 
+    test('normalizes catalog item text before persistence', () => {
+        expect(itemsRouter.normalizeItemInput({
+            name: '  Lamp  ', category: '  Home  ', price: 12,
+        })).toEqual({ name: 'Lamp', category: 'Home', price: 12 });
+    });
+
     test('allocates the next stable catalog identifier', () => {
         expect(itemsRouter.nextItemId([{ id: 4 }, { id: 9 }, { id: 'bad' }])).toBe(10);
     });
