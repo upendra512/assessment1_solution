@@ -129,6 +129,9 @@ describe('application module', () => {
         const response = await request(app).get('/api/items?q=%20chair%20');
         expect(response.status).toBe(200);
         expect(response.body.map((item) => item.name)).toEqual(['Ergonomic Chair']);
+        const category = await request(app).get('/api/items?q=electronics');
+        expect(category.status).toBe(200);
+        expect(category.body).toHaveLength(3);
     });
 
     test('rejects non-array statistics input', () => {

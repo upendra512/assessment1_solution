@@ -43,9 +43,11 @@ router.get('/', (req, res, next) => {
     let results = data;
 
     if (typeof q === 'string' && q.trim()) {
-      // Simple substring search (sub‑optimal)
       const query = q.trim().toLowerCase();
-      results = results.filter(item => item.name.toLowerCase().includes(query));
+      results = results.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.category.toLowerCase().includes(query)
+      );
     }
     if (typeof category === 'string' && category.trim()) {
       const requestedCategory = category.trim().toLowerCase();
