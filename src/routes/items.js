@@ -35,6 +35,13 @@ function nextItemId(data) {
   return data.reduce((highest, item) => Math.max(highest, Number(item.id) || 0), 0) + 1;
 }
 
+function sortByPrice(items, direction) {
+  const multiplier = direction === 'price_asc' ? 1 : -1;
+  return [...items].sort((a, b) =>
+    multiplier * (a.price - b.price) || Number(a.id) - Number(b.id)
+  );
+}
+
 // GET /api/items
 router.get('/', (req, res, next) => {
   try {
@@ -59,9 +66,7 @@ router.get('/', (req, res, next) => {
       if (!['price_asc', 'price_desc'].includes(sort)) {
         return res.status(400).json({ error: 'sort must be price_asc or price_desc' });
       }
-      results = [...results].sort((a, b) =>
-        sort === 'price_asc' ? a.price - b.price : b.price - a.price
-      );
+      results = sortByPrice(results, sort);
     }
 
     if (offset !== undefined) {
@@ -131,3 +136,4 @@ module.exports.nextItemId = nextItemId;
 module.exports.parseItemId = parseItemId;
 module.exports.readData = readData;
 module.exports.validateItem = validateItem;
+module.exports.sortByPrice = sortByPrice;

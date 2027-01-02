@@ -85,6 +85,9 @@ describe('application module', () => {
         const invalid = await request(app).get('/api/items?sort=popular');
         expect(invalid.status).toBe(400);
         expect(invalid.body).toEqual({ error: 'sort must be price_asc or price_desc' });
+        expect(itemsRouter.sortByPrice([
+            { id: 2, price: 10 }, { id: 1, price: 10 },
+        ], 'price_asc').map((item) => item.id)).toEqual([1, 2]);
     });
 
     test('rejects incomplete catalog items', async () => {
