@@ -145,5 +145,6 @@ describe('application module', () => {
 
     test('rejects non-array statistics input', () => {
         expect(() => statsRouter.calculateStats(null)).toThrow('Catalog data must be an array');
+        expect(() => statsRouter.parseStatsPayload('{bad json')).toThrow(SyntaxError);
     });
 });

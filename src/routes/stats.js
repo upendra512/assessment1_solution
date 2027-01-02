@@ -25,15 +25,23 @@ function calculateStats(items) {
   };
 }
 
+function parseStatsPayload(raw) {
+  return calculateStats(JSON.parse(raw));
+}
+
 // GET /api/stats
 router.get('/', (req, res, next) => {
   fs.readFile(DATA_PATH, (err, raw) => {
     if (err) return next(err);
 
-    const items = JSON.parse(raw);
-    res.json(calculateStats(items));
+    try {
+      res.json(parseStatsPayload(raw));
+    } catch (parseError) {
+      next(parseError);
+    }
   });
 });
 
 module.exports = router;
 module.exports.calculateStats = calculateStats;
+module.exports.parseStatsPayload = parseStatsPayload;
